@@ -1,15 +1,14 @@
 import { Button } from '@repo/ui/button'
 import { Cat } from '@repo/ui/cat'
-import { Header } from '@repo/ui/header'
 import { Page } from '@repo/ui/page'
 import { Size } from '@repo/ui/size'
 import { Variant } from '@repo/ui/variant'
-import { navLinks } from '../nav-links'
+import { SiteHeader } from '@/components/SiteHeader'
 
 export default function ButtonPage() {
   return (
     <>
-      <Header links={navLinks} />
+      <SiteHeader />
       <Page>
         <Cat name={'John'} breed={'tabby'} />
         <div className="flex gap-2">

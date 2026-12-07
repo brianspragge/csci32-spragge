@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { useAuth } from '../hooks/useAuth'
 import { Button } from '@repo/ui/button'
@@ -15,8 +16,14 @@ type AuthFormInputs = {
 }
 
 export default function Auth() {
-  const { signUp, signIn, signOut, isLoading, error, clearError } = useAuth()
+  const { signUp, signIn, signOut, isLoading, error, clearError, user } = useAuth()
+  const router = useRouter()
   const [isSignUpMode, setIsSignUpMode] = useState(false)
+
+  const handleSignOut = () => {
+    signOut()
+    router.push('/landing')
+  }
 
   const {
     register,
@@ -36,9 +43,7 @@ export default function Auth() {
 
   return (
     <div className="max-w-md mx-auto mt-8 p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-2xl font-bold mb-6 text-center">
-        {isSignUpMode ? 'Sign Up' : 'Sign In'}
-      </h2>
+      <h2 className="text-2xl font-bold mb-6 text-center">{isSignUpMode ? 'Sign Up' : 'Sign In'}</h2>
 
       {error && (
         <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
@@ -82,12 +87,7 @@ export default function Auth() {
         {errors.password && <p className="text-red-500 text-sm">{errors.password.message}</p>}
 
         <div className="w-full">
-          <Button
-            type="submit"
-            size={Size.LARGE}
-            variant={Variant.PRIMARY}
-            className="w-full"
-          >
+          <Button type="submit" size={Size.LARGE} variant={Variant.PRIMARY} className="w-full">
             {isLoading ? 'Loading...' : isSignUpMode ? 'Sign Up' : 'Sign In'}
           </Button>
         </div>
@@ -103,15 +103,17 @@ export default function Auth() {
         </button>
       </div>
 
-      <div className="mt-3 text-center">
-        <button
-          type="button"
-          onClick={signOut}
-          className="text-red-600 hover:text-red-700 text-sm font-medium transition-colors"
-        >
-          Sign Out
-        </button>
-      </div>
+      {user && (
+        <div className="mt-3 text-center">
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="text-red-600 hover:text-red-700 text-sm font-medium transition-colors"
+          >
+            Sign Out
+          </button>
+        </div>
+      )}
     </div>
   )
 }

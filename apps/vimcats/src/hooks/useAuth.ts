@@ -31,19 +31,27 @@ const SIGN_IN_MUTATION = graphql(`
   }
 `)
 
+let cachedUser: UserDto | null = null
+let cachedIsHydrated = false
+
+function cacheUser(user: UserDto | null) {
+  cachedUser = user
+  cachedIsHydrated = true
+}
+
 export function useAuth() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [user, setUser] = useState<UserDto | null>(null)
-  const [isHydrated, setIsHydrated] = useState(false)
+  const [user, setUser] = useState<UserDto | null>(cachedUser)
+  const [isHydrated, setIsHydrated] = useState(cachedIsHydrated)
   const router = useRouter()
 
   useEffect(() => {
     const storedUser = localStorage.getItem('authUser')
-    if (storedUser) {
-      setUser(JSON.parse(storedUser))
-    }
+    const nextUser = storedUser ? JSON.parse(storedUser) : null
+    setUser(nextUser)
     setIsHydrated(true)
+    cacheUser(nextUser)
   }, [])
 
   const extractErrorMessage = (err: unknown, fallback: string): string => {
@@ -63,6 +71,7 @@ export function useAuth() {
         setAuthToken(result.signUp.token)
 
         setUser(result.signUp.user)
+        cacheUser(result.signUp.user)
         if (typeof window !== 'undefined') {
           localStorage.setItem('authUser', JSON.stringify(result.signUp.user))
         }
@@ -93,6 +102,7 @@ export function useAuth() {
         setAuthToken(result.signIn.token)
 
         setUser(result.signIn.user)
+        cacheUser(result.signIn.user)
         if (typeof window !== 'undefined') {
           localStorage.setItem('authUser', JSON.stringify(result.signIn.user))
         }
@@ -115,6 +125,7 @@ export function useAuth() {
   const signOut = () => {
     clearAuthToken()
     setUser(null)
+    cacheUser(null)
     if (typeof window !== 'undefined') {
       localStorage.removeItem('authUser')
     }

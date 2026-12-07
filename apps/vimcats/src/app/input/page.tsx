@@ -4,10 +4,9 @@ import { Button } from '@repo/ui/button'
 import { Size } from '@repo/ui/size'
 import { Variant } from '@repo/ui/variant'
 import { Input } from '@repo/ui/input'
-import { Header } from '@repo/ui/header'
 import { useState } from 'react'
 import { Page } from '@repo/ui/page'
-import { navLinks } from '../nav-links'
+import { SiteHeader } from '@/components/SiteHeader'
 
 export default function InputPage() {
   const [userName, setUserName] = useState('')
@@ -16,7 +15,7 @@ export default function InputPage() {
 
   return (
     <>
-      <Header links={navLinks} />
+      <SiteHeader />
       <Page>
         <div className="flex flex-wrap gap-2">
           <div className="flex gap-2">

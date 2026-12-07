@@ -37,10 +37,19 @@ Workspaces are `apps/*` and `packages/*` (root `package.json`).
 
 ### `apps/vimcats` routes
 
-- `/` — landing page
+- `/` — auth-aware redirect: `/dashboard` when signed in, otherwise `/landing`
+- `/landing` — public start page with the VimCats hero and links to each feature
+- `/welcome` — sign in / sign up page
+- `/dashboard` — authenticated dashboard; signed-out visitors are redirected to `/welcome`
 - `/button` — `@repo/ui/button` showcase
 - `/input` — controlled input showcase
 - `/games/random-number-guesser` — game using `@repo/math/getRandomInt`
+
+Navigation lives in `apps/vimcats/src/components/SiteHeader.tsx`, which wraps
+`@repo/ui/header` and adds an auth-aware account link. Each page renders it directly;
+`apps/vimcats/src/app/nav-links.ts` is the single source of route labels. `useAuth` keeps a
+module-level cached user snapshot so remounting the header during navigation does not
+briefly fall back to the signed-out link.
 
 Interactive components begin with `'use client'` (e.g. `input/page.tsx`, the game files).
 

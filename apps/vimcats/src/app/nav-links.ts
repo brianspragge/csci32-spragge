@@ -1,8 +1,8 @@
 import type { NavLink } from '@repo/ui/header'
 
 export const navLinks: NavLink[] = [
-  { href: '/', label: 'Home' },
-  { href: '/button', label: 'Button' },
-  { href: '/input', label: 'Input' },
-  { href: '/games/random-number-guesser', label: 'Games' },
+  { href: '/landing', label: 'Home' },
+  { href: '/games/random-number-guesser', label: 'Guessing Game' },
+  { href: '/button', label: 'Buttons' },
+  { href: '/input', label: 'Inputs' },
 ]

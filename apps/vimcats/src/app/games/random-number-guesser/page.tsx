@@ -4,9 +4,8 @@ import { useState } from 'react'
 import RandomNumberGuessingGameMenu from './random-number-guessing-game-menu'
 import RandomNumberGame from './random-number-guessing-game'
 import { getRandomInt } from '@repo/math/getRandomInt'
-import { Header } from '@repo/ui/header'
 import { Page } from '@repo/ui/page'
-import { navLinks } from '../../nav-links'
+import { SiteHeader } from '@/components/SiteHeader'
 
 export interface RandomNumberGuessingGameProps {
   lowRange: number
@@ -42,7 +41,7 @@ export default function RandomNumberGuesser() {
 
   return (
     <>
-      <Header links={navLinks} />
+      <SiteHeader />
       <Page>
         {running ? (
           <RandomNumberGame endGame={endGame} randomNumber={randomNumber} maxGuessCount={maxGuessCount} />
