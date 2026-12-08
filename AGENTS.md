@@ -43,6 +43,7 @@ Workspaces are `apps/*` and `packages/*` (root `package.json`).
 - `/dashboard` — authenticated dashboard; signed-out visitors are redirected to `/welcome`
 - `/button` — `@repo/ui/button` showcase
 - `/input` — controlled input showcase
+- `/posts` — post feed backed by the backend GraphQL API: search, sorting, pagination, a post composer and comment form for signed-in users, and a detail dialog
 - `/games/random-number-guesser` — game using `@repo/math/getRandomInt`
 
 Navigation lives in `apps/vimcats/src/components/SiteHeader.tsx`, which wraps
