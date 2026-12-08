@@ -11,7 +11,10 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ variant = Variant.PRIMARY, size = Size.MEDIUM, setValue, onChange, className, ...props }, ref) => {
+  (
+    { variant = Variant.PRIMARY, size = Size.MEDIUM, setValue, onChange, className = 'bg-sand-dune-50', ...props },
+    ref,
+  ) => {
     const sizeCssClasses = getInputSizeStyles(size)
     const variantOutlineCssClasses = getVariantOutlineStyles(variant)
     const variantBorderCssClasses = getVariantBorderStyles(variant)
@@ -33,4 +36,3 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     )
   },
 )
-

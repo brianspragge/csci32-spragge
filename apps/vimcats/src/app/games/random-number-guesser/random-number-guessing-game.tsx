@@ -45,7 +45,7 @@ export default function RandomNumberGuessingGame({
       {hasWon ? (
         <form className="flex flex-col gap-4" onSubmit={onSubmitEndGame}>
           <div>{feedback}</div>
-          <Button>End Game</Button>
+          <Button type="submit">End Game</Button>
         </form>
       ) : (
         <form className="flex flex-col gap-4" onSubmit={submitGuess}>
@@ -60,7 +60,7 @@ export default function RandomNumberGuessingGame({
           <div>{feedback}</div>
           <div>You have guessed {guessCount} times</div>
           <div>You have {maxGuessCount - guessCount} guesses left</div>
-          <Button>Feeling lucky?</Button>
+          <Button type="submit">Feeling lucky?</Button>
         </form>
       )}
     </div>

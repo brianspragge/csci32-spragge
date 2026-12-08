@@ -48,7 +48,7 @@ export default function RandomNumberGuessingGameMenu({ startGame }: RandomNumber
               name="maxGuessCount"
               id="maxGuessCount"
             />
-            <Button>Submit</Button>
+            <Button type="submit">Submit</Button>
           </form>
         </div>
       ) : (
@@ -64,7 +64,7 @@ export default function RandomNumberGuessingGameMenu({ startGame }: RandomNumber
               setShowSettings(true)
             }}
           >
-            <Button>Get Started</Button>
+            <Button type="submit">Get Started</Button>
           </form>
         </div>
       )}
